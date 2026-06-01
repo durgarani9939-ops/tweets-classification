@@ -1,0 +1,187 @@
+{% extends 'base.html' %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+<div class="about-page">
+
+    <!-- Hero Section -->
+    <div class="about-hero">
+        <h1>About TweetAnalyzer</h1>
+        <p>An intelligent tweet classification system powered by Machine Learning</p>
+    </div>
+
+    <!-- Project Overview -->
+    <div class="about-section">
+        <h2>Project Overview</h2>
+        <p>TweetAnalyzer is a web-based application that uses <strong>Natural Language Processing (NLP)</strong> and <strong>Machine Learning</strong> to classify tweets in real-time. It performs two key analyses on any given tweet:</p>
+        <div class="about-features">
+            <div class="about-feature-card">
+                <div class="about-feature-icon" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">S</div>
+                <h3>Spam Detection</h3>
+                <p>Identifies whether a tweet is spam or legitimate content. Detects promotional content, phishing attempts, fake offers, and misleading links.</p>
+            </div>
+            <div class="about-feature-card">
+                <div class="about-feature-icon" style="background: linear-gradient(135deg, #27ae60, #2ecc71);">A</div>
+                <h3>Sentiment Analysis</h3>
+                <p>Determines the emotional tone of a tweet - whether it expresses Positive, Negative, or Neutral sentiment.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="about-section">
+        <h2>How It Works</h2>
+        <div class="about-steps">
+            <div class="about-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>User Input</h3>
+                    <p>The user enters a tweet (up to 280 characters) in the dashboard text area.</p>
+                </div>
+            </div>
+            <div class="about-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Text Preprocessing</h3>
+                    <p>The tweet text is processed using <strong>TF-IDF Vectorization</strong> (Term Frequency - Inverse Document Frequency). This converts raw text into numerical feature vectors that the ML model can understand.</p>
+                </div>
+            </div>
+            <div class="about-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>ML Classification</h3>
+                    <p>The vectorized text is passed through two trained <strong>Naive Bayes classifiers</strong> — one for spam detection and one for sentiment analysis. Each model predicts a label with a confidence score.</p>
+                </div>
+            </div>
+            <div class="about-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Results Display</h3>
+                    <p>The classification results are displayed in real-time with confidence percentages and stored in the database for history tracking.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ML Model Details -->
+    <div class="about-section">
+        <h2>ML Model Details</h2>
+        <div class="about-table-wrapper">
+            <table class="about-table">
+                <thead>
+                    <tr>
+                        <th>Component</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Algorithm</strong></td>
+                        <td>Multinomial Naive Bayes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Text Vectorizer</strong></td>
+                        <td>TF-IDF (Term Frequency - Inverse Document Frequency)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>N-gram Range</strong></td>
+                        <td>(1, 2) — Unigrams and Bigrams</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Max Features</strong></td>
+                        <td>5,000</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Smoothing (Alpha)</strong></td>
+                        <td>0.1 (Laplace smoothing)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Spam Classes</strong></td>
+                        <td>Spam, Not Spam</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sentiment Classes</strong></td>
+                        <td>Positive, Negative, Neutral</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Model Storage</strong></td>
+                        <td>Serialized using Joblib (.pkl files)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Why Naive Bayes -->
+    <div class="about-section">
+        <h2>Why Naive Bayes?</h2>
+        <div class="about-reasons">
+            <div class="about-reason">
+                <h4>Fast & Efficient</h4>
+                <p>Naive Bayes is extremely fast to train and predict, making it ideal for real-time text classification.</p>
+            </div>
+            <div class="about-reason">
+                <h4>Works Well with Text</h4>
+                <p>It performs exceptionally well on text classification tasks, especially when combined with TF-IDF features.</p>
+            </div>
+            <div class="about-reason">
+                <h4>Handles Small Datasets</h4>
+                <p>Unlike deep learning models, Naive Bayes can produce good results even with limited training data.</p>
+            </div>
+            <div class="about-reason">
+                <h4>Probabilistic Output</h4>
+                <p>It naturally provides probability scores, which we display as confidence percentages for each prediction.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="about-section">
+        <h2>Technology Stack</h2>
+        <div class="tech-stack">
+            <div class="tech-item">
+                <div class="tech-label">Backend</div>
+                <div class="tech-value">Django (Python)</div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-label">Frontend</div>
+                <div class="tech-value">HTML, CSS, JavaScript</div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-label">ML Library</div>
+                <div class="tech-value">Scikit-learn</div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-label">NLP</div>
+                <div class="tech-value">TF-IDF Vectorization</div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-label">Database</div>
+                <div class="tech-value">SQLite</div>
+            </div>
+            <div class="tech-item">
+                <div class="tech-label">Model Storage</div>
+                <div class="tech-value">Joblib Serialization</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Architecture Flow -->
+    <div class="about-section">
+        <h2>System Architecture</h2>
+        <div class="architecture-flow">
+            <div class="arch-box">User Input<br><small>Tweet Text</small></div>
+            <div class="arch-arrow">&rarr;</div>
+            <div class="arch-box">Django View<br><small>Request Handler</small></div>
+            <div class="arch-arrow">&rarr;</div>
+            <div class="arch-box">TF-IDF<br><small>Text to Vectors</small></div>
+            <div class="arch-arrow">&rarr;</div>
+            <div class="arch-box">Naive Bayes<br><small>Classification</small></div>
+            <div class="arch-arrow">&rarr;</div>
+            <div class="arch-box">Results<br><small>Label + Confidence</small></div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

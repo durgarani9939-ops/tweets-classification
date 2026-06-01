@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { font-family: Arial, sans-serif; font-size: 11px; margin: 20px; background: white; }
+.diagram { width: 1100px; margin: 0 auto; }
+h2 { text-align: center; font-size: 18px; margin-bottom: 20px; }
+
+/* Section containers */
+.section { border: 2px solid black; padding: 12px; margin-bottom: 0; position: relative; }
+.section-title { font-weight: bold; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; border-bottom: 1px solid black; padding-bottom: 5px; }
+
+/* Flow boxes */
+.flow-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
+.box { border: 2px solid black; padding: 8px 10px; text-align: center; min-width: 110px; background: white; font-size: 10px; }
+.box strong { display: block; font-size: 11px; margin-bottom: 3px; }
+.box small { color: #444; font-size: 9px; }
+
+/* Start/End oval */
+.oval { border: 2px solid black; border-radius: 50px; padding: 8px 25px; text-align: center; font-weight: bold; font-size: 12px; background: white; display: inline-block; }
+
+/* Diamond decision */
+.diamond-container { display: flex; align-items: center; justify-content: center; margin: 10px 0; }
+.diamond { width: 100px; height: 100px; border: 2px solid black; transform: rotate(45deg); display: flex; align-items: center; justify-content: center; background: white; margin: 20px 30px; }
+.diamond span { transform: rotate(-45deg); font-size: 10px; font-weight: bold; text-align: center; }
+
+/* Arrows */
+.arrow { font-size: 20px; font-weight: bold; color: black; }
+.arrow-down { text-align: center; font-size: 24px; font-weight: bold; margin: 5px 0; }
+.arrow-label { font-size: 10px; font-weight: bold; margin: 0 5px; }
+
+/* Section colors (light grays for B&W) */
+.sec-data { background: #f5f5f5; }
+.sec-process { background: #ebebeb; }
+.sec-model { background: #e0e0e0; }
+.sec-deploy { background: #f0f0f0; }
+.sec-output { background: #f5f5f5; }
+
+/* Connector line */
+.connector { border-left: 2px solid black; height: 20px; margin-left: 50%; }
+.connector-h { border-top: 2px solid black; width: 30px; display: inline-block; }
+
+/* Two column layout */
+.two-col { display: flex; gap: 15px; justify-content: center; }
+.col { flex: 1; }
+
+/* Yes/No labels */
+.yes-no { display: flex; align-items: center; gap: 10px; }
+</style>
+</head>
+<body>
+
+<div class="diagram">
+<h2>Tweet Classification System - Project Flowchart</h2>
+
+<!-- START -->
+<div style="text-align: center; margin-bottom: 5px;">
+    <span class="oval">START</span>
+</div>
+<div class="arrow-down">&#8595;</div>
+
+<!-- SECTION 1: DATA -->
+<div class="section sec-data">
+    <div class="section-title">DATA</div>
+    <div style="text-align:center; font-weight:bold; margin-bottom:8px;">1. Data Collection</div>
+    <div class="flow-row">
+        <div class="box">
+            <strong>Source</strong>
+            <small>CSV Dataset /<br>Twitter API</small>
+        </div>
+        <span class="arrow">&#8594;</span>
+        <div class="box">
+            <strong>Tweet Data</strong>
+            <small>Raw tweet text<br>from dataset</small>
+        </div>
+        <span class="arrow">&#8594;</span>
+        <div class="box">
+            <strong>Labels</strong>
+            <small>Spam/Not Spam<br>Positive/Negative/Neutral</small>
+        </div>
+    </div>
+</div>
+
+<div class="arrow-down">&#8595;</div>
+
+<!-- SECTION 2: PROCESSING -->
+<div class="section sec-process">
+    <div class="section-title">PROCESSING</div>
+    <div style="text-align:center; font-weight:bold; margin-bottom:8px;">2. Data Loading & Preprocessing</div>
+    <div class="flow-row">
+        <div class="box">
+            <strong>Load Dataset</strong>
+            <small>Read CSV file<br>using DictReader</small>
+        </div>
+        <span class="arrow">&#8594;</span>
+        <div class="box">
+            <strong>Clean Text</strong>
+            <small>Strip whitespace<br>Remove empty rows</small>
+        </div>
+        <span class="arrow">&#8594;</span>
+        <div class="box">
+            <strong>Validate Input</strong>
+            <small>Min 3 chars<br>Max 280 chars</small>
+        </div>
+        <span class="arrow">&#8594;</span>
+        <div class="box">
+            <strong>TF-IDF Vectorization</strong>
+            <small>Convert text to<br>numerical features</small>
+        </div>
+    </div>
+</div>
+
+<div class="arrow-down">&#8595;</div>
+
+<!-- SECTION 3: MODEL DEVELOPMENT -->
+<div class="section sec-model">
+    <div class="section-title">MODEL DEVELOPMENT</div>
+    <div style="text-align:center; font-weight:bold; margin-bottom:8px;">3. Model Training Phase</div>
+    <div class="two-col">
+        <div style="text-align:center;">
+            <div class="box" style="margin: 0 auto;">
+                <strong>Model 1:<br>Spam Detection</strong>
+                <small>TF-IDF + Multinomial<br>Naive Bayes Pipeline</small>
+            </div>
+        </div>
+        <div style="text-align:center;">
+            <div class="box" style="margin: 0 auto;">
+                <strong>Model 2:<br>Sentiment Analysis</strong>
+                <small>TF-IDF + Multinomial<br>Naive Bayes Pipeline</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="arrow-down">&#8595;</div>
+
+    <div style="text-align:center; font-weight:bold; margin-bottom:8px;">4. Testing & Prediction</div>
+    <div class="flow-row">
+        <div class="box">
+            <strong>Input Tweet</strong>
+            <small>User submitted<br>tweet text</small>
+        </div>
+        <span class="arrow">&#8594;</span>
+        <div class="box">
+            <strong>TF-IDF Transform</strong>
+            <small>Vectorize input<br>using trained TF-IDF</small>
+        </div>
+        <span class="arrow">&#8594;</span>
+        <div class="box">
+            <strong>Naive Bayes Predict</strong>
+            <small>predict() &<br>predict_proba()</small>
+        </div>
+    </div>
+</div>
+
+<div class="arrow-down">&#8595;</div>
+
+<!-- DECISION -->
+<div style="text-align: center;">
+    <div style="display: inline-flex; align-items: center; gap: 20px;">
+        <div>
+            <div class="diamond">
+                <span>Accuracy<br>enough?</span>
+            </div>
+        </div>
+    </div>
+    <div style="display: flex; justify-content: center; gap: 150px; margin-top: -10px;">
+        <div>
+            <span class="arrow-label">No</span>
+            <span class="arrow">&#8592;</span>
+            <span style="font-size:10px;"> Retrain with<br>more data</span>
+        </div>
+        <div>
+            <span class="arrow-label">Yes</span>
+            <span class="arrow">&#8595;</span>
+        </div>
+    </div>
+</div>
+
+<!-- SECTION 4: MODEL SAVING -->
+<div class="section" style="background: #f8f8f8;">
+    <div class="section-title">MODEL SAVING</div>
+    <div style="text-align:center; font-weight:bold; margin-bottom:8px;">5. Model Saving</div>
+    <div class="flow-row">
+        <div class="box">
+            <strong>Save Trained Model</strong>
+            <small>Using joblib<br>serialization</small>
+        </div>
+        <span class="arrow">&#8594;</span>
+        <div class="box">
+            <strong>spam_model.pkl</strong>
+            <small>Spam detection<br>pipeline file</small>
+        </div>
+        <span class="arrow">&#8594;</span>
+        <div class="box">
+            <strong>sentiment_model.pkl</strong>
+            <small>Sentiment analysis<br>pipeline file</small>
+        </div>
+    </div>
+</div>
+
+<div class="arrow-down">&#8595;</div>
+
+<!-- SECTION 5: DEPLOYMENT & INTEGRATION -->
+<div class="section sec-deploy">
+    <div class="section-title">DEPLOYMENT & INTEGRATION</div>
+    <div style="text-align:center; font-weight:bold; margin-bottom:8px;">6. Backend Integration</div>
+    <div class="flow-row">
+        <div class="box">
+            <strong>Django Server</strong>
+            <small>Python web<br>framework</small>
+        </div>
+        <span class="arrow">&#8594;</span>
+        <div class="box">
+            <strong>SQLite Database</strong>
+            <small>Store users, tweets<br>predictions</small>
+        </div>
+        <span class="arrow">&#8594;</span>
+        <div class="box">
+            <strong>REST API</strong>
+            <small>JSON responses<br>AJAX requests</small>
+        </div>
+    </div>
+
+    <div class="arrow-down">&#8595;</div>
+
+    <div style="text-align:center; font-weight:bold; margin-bottom:8px;">7. File Handling</div>
+    <div class="flow-row">
+        <div class="box">
+            <strong>Load .pkl Models</strong>
+            <small>Singleton pattern<br>for reuse</small>
+        </div>
+        <span class="arrow">&#8594;</span>
+        <div class="box">
+            <strong>CSV Dataset</strong>
+            <small>Bulk tweet<br>loading</small>
+        </div>
+        <span class="arrow">&#8594;</span>
+        <div class="box">
+            <strong>Maintain Project<br>Structure</strong>
+            <small>Django MVT<br>architecture</small>
+        </div>
+    </div>
+</div>
+
+<div class="arrow-down">&#8595;</div>
+
+<!-- SECTION 6: VISUALIZATION -->
+<div class="section" style="background: #f3f3f3;">
+    <div class="section-title">VISUALIZATION</div>
+    <div style="text-align:center; font-weight:bold; margin-bottom:8px;">8. Visualization</div>
+    <div class="flow-row">
+        <div class="box">
+            <strong>Pie Charts</strong>
+            <small>Spam vs Not Spam<br>Sentiment breakdown</small>
+        </div>
+        <span class="arrow">&#8594;</span>
+        <div class="box">
+            <strong>Bar Charts</strong>
+            <small>Classification<br>breakdown</small>
+        </div>
+        <span class="arrow">&#8594;</span>
+        <div class="box">
+            <strong>Confidence Bars</strong>
+            <small>Prediction accuracy<br>percentages</small>
+        </div>
+    </div>
+</div>
+
+<div class="arrow-down">&#8595;</div>
+
+<!-- SECTION 7: EVALUATION -->
+<div class="section" style="background: #eee;">
+    <div class="section-title">EVALUATION</div>
+    <div style="text-align:center; font-weight:bold; margin-bottom:8px;">9. Evaluation</div>
+    <div class="flow-row">
+        <div class="box">
+            <strong>Test with Tweets</strong>
+            <small>Real & fake<br>samples</small>
+        </div>
+        <span class="arrow">&#8594;</span>
+        <div class="box">
+            <strong>Check Predictions</strong>
+            <small>Verify spam &<br>sentiment labels</small>
+        </div>
+        <span class="arrow">&#8594;</span>
+        <div class="box">
+            <strong>Compare Results</strong>
+            <small>Confidence scores<br>& accuracy</small>
+        </div>
+    </div>
+</div>
+
+<div class="arrow-down">&#8595;</div>
+
+<!-- SECTION 8: OUTPUT -->
+<div class="section sec-output">
+    <div class="section-title">OUTPUT</div>
+    <div style="text-align:center; font-weight:bold; margin-bottom:8px;">10. Final Output System</div>
+    <div class="flow-row">
+        <div class="box">
+            <strong>Detect Spam<br>or Not Spam</strong>
+            <small>Binary classification<br>with confidence</small>
+        </div>
+        <span class="arrow">&#8594;</span>
+        <div class="box">
+            <strong>Analyze Sentiment</strong>
+            <small>Positive / Negative<br>/ Neutral</small>
+        </div>
+        <span class="arrow">&#8594;</span>
+        <div class="box">
+            <strong>Dashboard Display</strong>
+            <small>Results with<br>confidence scores</small>
+        </div>
+        <span class="arrow">&#8594;</span>
+        <div class="box">
+            <strong>History & Charts</strong>
+            <small>Track all past<br>classifications</small>
+        </div>
+    </div>
+</div>
+
+<div class="arrow-down">&#8595;</div>
+
+<!-- END -->
+<div style="text-align: center; margin-top: 5px;">
+    <span class="oval">END</span>
+</div>
+
+</div>
+</body>
+</html>

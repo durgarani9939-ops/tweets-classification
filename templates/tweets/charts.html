@@ -1,0 +1,259 @@
+{% extends 'base.html' %}
+
+{% block title %}Charts & Analytics{% endblock %}
+
+{% block content %}
+<div class="charts-page">
+    <div class="section-header">
+        <h2>Charts & Analytics</h2>
+        <p class="section-subtitle">Visual breakdown of your tweet classifications</p>
+    </div>
+
+    {% if total_tweets > 0 %}
+    <!-- Summary Cards -->
+    <div class="chart-summary">
+        <div class="chart-summary-card">
+            <div class="chart-summary-number">{{ total_tweets }}</div>
+            <div class="chart-summary-label">Total Tweets Analyzed</div>
+        </div>
+    </div>
+
+    <!-- Charts Grid -->
+    <div class="charts-grid">
+        <!-- Spam Detection Pie Chart -->
+        <div class="chart-card">
+            <h3>Spam Detection</h3>
+            <div class="pie-chart-container">
+                <canvas id="spamChart" width="280" height="280"></canvas>
+            </div>
+            <div class="chart-legend">
+                <div class="legend-item">
+                    <span class="legend-dot" style="background: #e74c3c;"></span>
+                    Spam: <strong>{{ spam_count }}</strong>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot" style="background: #27ae60;"></span>
+                    Not Spam: <strong>{{ not_spam_count }}</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sentiment Pie Chart -->
+        <div class="chart-card">
+            <h3>Sentiment Analysis</h3>
+            <div class="pie-chart-container">
+                <canvas id="sentimentChart" width="280" height="280"></canvas>
+            </div>
+            <div class="chart-legend">
+                <div class="legend-item">
+                    <span class="legend-dot" style="background: #27ae60;"></span>
+                    Positive: <strong>{{ positive_count }}</strong>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot" style="background: #e74c3c;"></span>
+                    Negative: <strong>{{ negative_count }}</strong>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot" style="background: #f39c12;"></span>
+                    Neutral: <strong>{{ neutral_count }}</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bar Chart -->
+    <div class="chart-card chart-full">
+        <h3>Overall Classification Breakdown</h3>
+        <div class="bar-chart">
+            {% with max=spam_count|add:not_spam_count|add:positive_count|add:negative_count|add:neutral_count %}
+            <div class="bar-row">
+                <div class="bar-label">Spam</div>
+                <div class="bar-track">
+                    <div class="bar-fill bar-spam" data-value="{{ spam_count }}" style="width: 0%;"></div>
+                </div>
+                <div class="bar-value">{{ spam_count }}</div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-label">Not Spam</div>
+                <div class="bar-track">
+                    <div class="bar-fill bar-clean" data-value="{{ not_spam_count }}" style="width: 0%;"></div>
+                </div>
+                <div class="bar-value">{{ not_spam_count }}</div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-label">Positive</div>
+                <div class="bar-track">
+                    <div class="bar-fill bar-positive" data-value="{{ positive_count }}" style="width: 0%;"></div>
+                </div>
+                <div class="bar-value">{{ positive_count }}</div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-label">Negative</div>
+                <div class="bar-track">
+                    <div class="bar-fill bar-negative" data-value="{{ negative_count }}" style="width: 0%;"></div>
+                </div>
+                <div class="bar-value">{{ negative_count }}</div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-label">Neutral</div>
+                <div class="bar-track">
+                    <div class="bar-fill bar-neutral" data-value="{{ neutral_count }}" style="width: 0%;"></div>
+                </div>
+                <div class="bar-value">{{ neutral_count }}</div>
+            </div>
+            {% endwith %}
+        </div>
+    </div>
+
+    <!-- Percentage Cards -->
+    <div class="percentage-grid">
+        <div class="percentage-card">
+            <div class="percentage-ring" data-percent="{% widthratio spam_count total_tweets 100 %}">
+                <svg viewBox="0 0 36 36">
+                    <path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path class="ring-fill ring-spam" stroke-dasharray="{% widthratio spam_count total_tweets 100 %}, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                </svg>
+                <div class="percentage-text">{% widthratio spam_count total_tweets 100 %}%</div>
+            </div>
+            <div class="percentage-label">Spam Rate</div>
+        </div>
+        <div class="percentage-card">
+            <div class="percentage-ring">
+                <svg viewBox="0 0 36 36">
+                    <path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path class="ring-fill ring-positive" stroke-dasharray="{% widthratio positive_count total_tweets 100 %}, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                </svg>
+                <div class="percentage-text">{% widthratio positive_count total_tweets 100 %}%</div>
+            </div>
+            <div class="percentage-label">Positive Rate</div>
+        </div>
+        <div class="percentage-card">
+            <div class="percentage-ring">
+                <svg viewBox="0 0 36 36">
+                    <path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path class="ring-fill ring-negative" stroke-dasharray="{% widthratio negative_count total_tweets 100 %}, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                </svg>
+                <div class="percentage-text">{% widthratio negative_count total_tweets 100 %}%</div>
+            </div>
+            <div class="percentage-label">Negative Rate</div>
+        </div>
+        <div class="percentage-card">
+            <div class="percentage-ring">
+                <svg viewBox="0 0 36 36">
+                    <path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path class="ring-fill ring-neutral" stroke-dasharray="{% widthratio neutral_count total_tweets 100 %}, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                </svg>
+                <div class="percentage-text">{% widthratio neutral_count total_tweets 100 %}%</div>
+            </div>
+            <div class="percentage-label">Neutral Rate</div>
+        </div>
+    </div>
+
+    {% else %}
+    <div class="empty-state" style="margin-top: 40px;">
+        <p>No tweets analyzed yet. Go to the <a href="{% url 'dashboard' %}">Dashboard</a> to classify your first tweet and see charts here!</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Draw pie chart on canvas
+    function drawPieChart(canvasId, data, colors) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const total = data.reduce((a, b) => a + b, 0);
+        if (total === 0) {
+            ctx.fillStyle = '#eee';
+            ctx.beginPath();
+            ctx.arc(140, 140, 120, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#999';
+            ctx.font = '14px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('No data', 140, 145);
+            return;
+        }
+
+        let startAngle = -Math.PI / 2;
+        const centerX = 140, centerY = 140, radius = 120;
+
+        data.forEach((value, i) => {
+            if (value === 0) return;
+            const sliceAngle = (value / total) * Math.PI * 2;
+
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.arc(centerX, centerY, radius, startAngle, startAngle + sliceAngle);
+            ctx.closePath();
+            ctx.fillStyle = colors[i];
+            ctx.fill();
+
+            // White border between slices
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // Label inside slice
+            if (value / total > 0.08) {
+                const midAngle = startAngle + sliceAngle / 2;
+                const labelX = centerX + Math.cos(midAngle) * (radius * 0.6);
+                const labelY = centerY + Math.sin(midAngle) * (radius * 0.6);
+                const percent = Math.round((value / total) * 100);
+                ctx.fillStyle = 'white';
+                ctx.font = 'bold 14px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(percent + '%', labelX, labelY);
+            }
+
+            startAngle += sliceAngle;
+        });
+
+        // Center hole (donut style)
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, 55, 0, Math.PI * 2);
+        ctx.fillStyle = 'white';
+        ctx.fill();
+
+        // Center text
+        ctx.fillStyle = '#333';
+        ctx.font = 'bold 22px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(total, centerX, centerY - 6);
+        ctx.font = '11px sans-serif';
+        ctx.fillStyle = '#888';
+        ctx.fillText('Total', centerX, centerY + 14);
+    }
+
+    // Draw charts
+    drawPieChart('spamChart',
+        [{{ spam_count }}, {{ not_spam_count }}],
+        ['#e74c3c', '#27ae60']
+    );
+
+    drawPieChart('sentimentChart',
+        [{{ positive_count }}, {{ negative_count }}, {{ neutral_count }}],
+        ['#27ae60', '#e74c3c', '#f39c12']
+    );
+
+    // Animate bar chart
+    setTimeout(() => {
+        const bars = document.querySelectorAll('.bar-fill');
+        let maxVal = 0;
+        bars.forEach(bar => {
+            const val = parseInt(bar.dataset.value);
+            if (val > maxVal) maxVal = val;
+        });
+        if (maxVal === 0) maxVal = 1;
+        bars.forEach(bar => {
+            const val = parseInt(bar.dataset.value);
+            const percent = (val / maxVal) * 100;
+            bar.style.width = Math.max(percent, val > 0 ? 5 : 0) + '%';
+        });
+    }, 300);
+</script>
+{% endblock %}

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { font-family: Times New Roman, serif; font-size: 12pt; margin: 40px; }
+table { border-collapse: collapse; width: 100%; margin-bottom: 10px; }
+th, td { border: 1px solid black; padding: 8px 12px; text-align: left; vertical-align: top; }
+p.caption { font-weight: bold; text-align: center; margin-top: 5px; margin-bottom: 30px; font-size: 12pt; }
+</style>
+</head>
+<body>
+
+<table>
+<tr>
+<th>TC No.</th>
+<th>Test Scenario</th>
+<th>Input</th>
+<th>Expected Output</th>
+<th>Result</th>
+</tr>
+<tr>
+<td>UTC-01</td>
+<td>Validate Username (minimum 3 chars)</td>
+<td>durga</td>
+<td>Accepted</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>UTC-02</td>
+<td>Invalid Username (less than 3 chars)</td>
+<td>Ab</td>
+<td>Error: Username must be at least 3 characters</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>UTC-03</td>
+<td>Duplicate Username</td>
+<td>testuser (already exists)</td>
+<td>Error: Username already exists</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>UTC-04</td>
+<td>First Name Validation</td>
+<td>Durga</td>
+<td>Accepted</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>UTC-05</td>
+<td>Invalid First Name (numbers present)</td>
+<td>Durga123</td>
+<td>Error: Only letters allowed</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>UTC-06</td>
+<td>Empty First Name</td>
+<td>(empty)</td>
+<td>Error: First name is required</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>UTC-07</td>
+<td>Last Name Validation</td>
+<td>Rani</td>
+<td>Accepted</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>UTC-08</td>
+<td>Email Format Validation</td>
+<td>durga@gmail.com</td>
+<td>Accepted</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>UTC-09</td>
+<td>Invalid Email Format</td>
+<td>durga@gmail</td>
+<td>Error: Enter a valid email address</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>UTC-10</td>
+<td>Empty Email</td>
+<td>(empty)</td>
+<td>Error: Email is required</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>UTC-11</td>
+<td>Password Validation (strong)</td>
+<td>Test@1234</td>
+<td>Accepted</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>UTC-12</td>
+<td>Weak Password</td>
+<td>12345678</td>
+<td>Error: Password too common</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>UTC-13</td>
+<td>Short Password (less than 8 chars)</td>
+<td>Test@1</td>
+<td>Error: At least 8 characters</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>UTC-14</td>
+<td>Confirm Password Match</td>
+<td>Password1: Test@1234<br>Password2: Test@1234</td>
+<td>Accepted</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>UTC-15</td>
+<td>Confirm Password Mismatch</td>
+<td>Password1: Test@1234<br>Password2: Test@5678</td>
+<td>Error: Passwords do not match</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>UTC-16</td>
+<td>Valid Tweet Input</td>
+<td>I love machine learning</td>
+<td>Accepted and classified</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>UTC-17</td>
+<td>Empty Tweet Input</td>
+<td>(empty)</td>
+<td>Error: Please enter tweet text</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>UTC-18</td>
+<td>Short Tweet (less than 3 chars)</td>
+<td>Hi</td>
+<td>Error: Tweet must be at least 3 characters</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>UTC-19</td>
+<td>Tweet Exceeding 280 Characters</td>
+<td>300+ character string</td>
+<td>Error: Tweet cannot exceed 280 characters</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>UTC-20</td>
+<td>Repeated Characters Tweet</td>
+<td>aaaaaaaaaa</td>
+<td>Error: Cannot be just repeated characters</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>UTC-21</td>
+<td>Valid Login Credentials</td>
+<td>Username: durga<br>Password: Test@1234</td>
+<td>Redirected to Dashboard</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>UTC-22</td>
+<td>Invalid Login Password</td>
+<td>Username: durga<br>Password: wrongpass</td>
+<td>Error: Invalid username or password</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>UTC-23</td>
+<td>Empty Login Fields</td>
+<td>Username: (empty)<br>Password: (empty)</td>
+<td>Error: Please enter your username</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>UTC-24</td>
+<td>Bio Character Limit (max 500)</td>
+<td>Valid bio text (100 chars)</td>
+<td>Accepted</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>UTC-25</td>
+<td>Profile Update Empty First Name</td>
+<td>First Name: (empty)</td>
+<td>Error: First name is required</td>
+<td>FAIL</td>
+</tr>
+</table>
+<p class="caption">Table 7.1: Validation Testing</p>
+
+</body>
+</html>

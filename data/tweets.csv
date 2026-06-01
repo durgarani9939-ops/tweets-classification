@@ -1,0 +1,51 @@
+id,text,date,username
+1,"Just had the best coffee at the new cafe downtown! Highly recommend it to everyone #coffee #morning",2026-03-25,coffeelover
+2,"This new phone update is absolutely terrible. Battery drains in 2 hours now #angry #tech",2026-03-25,techuser
+3,"WIN FREE IPHONE 15!!! Click this link now to claim your prize! Limited time offer!!!",2026-03-24,spambot1
+4,"Excited to start my machine learning course today! #AI #learning #education",2026-03-25,student_ml
+5,"The weather today is around 28 degrees. Might go for a walk later.",2026-03-25,weather_watcher
+6,"URGENT: Your bank account has been compromised! Click here to verify immediately!",2026-03-24,phisher99
+7,"India won the cricket match by 6 wickets! What an amazing performance by Kohli! #cricket #INDvAUS",2026-03-26,cricketfan
+8,"Traffic was so bad today, took 3 hours to reach home. Really frustrated with city planning.",2026-03-25,commuter_daily
+9,"Congratulations! You have been selected for a $5000 cash prize! Send details now!",2026-03-23,scammer_alert
+10,"Just finished reading Atomic Habits. Such an inspiring book! Everyone should read it. #books",2026-03-26,bookworm
+11,"The movie was a complete waste of time and money. Worst acting I have ever seen. #disappointed",2026-03-25,moviecritic
+12,"Buy cheap followers and likes! Grow your Instagram fast! DM for deals! #followers #growth",2026-03-24,spambot2
+13,"Had a wonderful dinner with family tonight. Grateful for these moments. #family #blessed",2026-03-26,family_first
+14,"So angry about the unfair grading in today's exam. The professor was completely biased.",2026-03-25,college_student
+15,"The meeting is scheduled for 3 PM tomorrow in conference room B.",2026-03-25,office_worker
+16,"FREE Netflix premium accounts! No survey needed! Just click and enjoy! #free #netflix",2026-03-24,spambot3
+17,"Python programming is so much fun! Just built my first web scraper today #coding #python",2026-03-26,dev_beginner
+18,"The food at this restaurant was tasteless and overpriced. Never coming back here again.",2026-03-25,foodie_review
+19,"Get rich quick with cryptocurrency! Guaranteed 500% returns in 24 hours! Invest now!",2026-03-23,cryptoscam
+20,"Beautiful sunset from my balcony today. Nature never fails to amaze me. #sunset #nature",2026-03-26,nature_lover
+21,"Just completed my semester exams! Feeling relieved and happy! #college #exams #done",2026-03-26,student_life
+22,"Make $10000 per week from home! No experience needed! Click link in bio!",2026-03-24,workscam
+23,"The new restaurant in Koramangala serves amazing biryani. Must try! #food #bangalore",2026-03-25,foodie_blr
+24,"Terrible customer service at the telecom store. Waited 2 hours for nothing. #frustrated",2026-03-25,angry_customer
+25,"The temperature today is 32 degrees. Humidity is quite high as expected for March.",2026-03-26,weather_update
+26,"Lost my wallet on the bus today. Feeling really sad and helpless. #bad_day",2026-03-25,unlucky_day
+27,"Just got my first job offer! Dreams do come true if you work hard enough! #hired #happy",2026-03-26,fresh_grad
+28,"Your account will be suspended in 24 hours! Verify your identity now by clicking here!",2026-03-24,phisher_bot
+29,"Attended an amazing tech meetup on AI and machine learning today. Learned so much! #tech #AI",2026-03-26,tech_enthusiast
+30,"The train was delayed by 45 minutes again. Indian railways needs serious improvement.",2026-03-25,daily_commuter
+31,"DOUBLE YOUR BITCOIN IN 48 HOURS! Send 0.1 BTC and get 0.2 BTC back! Guaranteed!",2026-03-23,btc_scam
+32,"My team won the college basketball tournament! So proud of everyone! #sports #winning",2026-03-26,sports_fan
+33,"Really disappointed with the new government policy on education. Students deserve better.",2026-03-25,concerned_citizen
+34,"Just adopted the cutest puppy from the animal shelter! Welcome home buddy! #puppy #adopt",2026-03-26,pet_parent
+35,"Claim your FREE gift card worth $500! Only 10 remaining! Act NOW before it's too late!",2026-03-24,giftcard_scam
+36,"Started learning Django today for my web development project. The documentation is great! #django #webdev",2026-03-26,webdev_learner
+37,"The concert last night was absolutely incredible! Best live performance ever! #music #concert",2026-03-25,music_fan
+38,"Feeling stressed about upcoming deadlines. Too much work and too little time. #stress",2026-03-25,overworked
+39,"Had a great conversation with my mentor about career growth. Feeling motivated! #career",2026-03-26,career_focused
+40,"The library opens at 9 AM on weekdays. Planning to study there for the rest of the week.",2026-03-25,study_mode
+41,"Worst hotel experience ever. Room was dirty and staff was extremely rude. Never again! #hotel #terrible",2026-03-25,travel_review
+42,"Just watched an amazing documentary about space exploration on Netflix. Mind blown! #space #netflix",2026-03-26,space_geek
+43,"FREE FREE FREE! Win a luxury car! Just retweet and follow to enter! #giveaway",2026-03-24,fake_giveaway
+44,"Cooking biryani for dinner tonight. The aroma is filling the entire house! #cooking #biryani",2026-03-26,home_cook
+45,"So happy to announce that I cleared my GATE exam! Hard work finally paid off! #GATE #success",2026-03-26,gate_qualifier
+46,"The app keeps crashing every 5 minutes. Totally useless update by the developers. #bug",2026-03-25,app_user
+47,"Morning jog at the park was refreshing. Fresh air and greenery is the best therapy. #fitness",2026-03-26,fitness_freak
+48,"Submitted my research paper to the IEEE conference. Fingers crossed! #research #academic",2026-03-26,researcher
+49,"This semester's timetable is so hectic. Classes from 8 AM to 5 PM every day.",2026-03-25,tired_student
+50,"Just hit 1000 followers! Thank you all for the love and support! #milestone #grateful",2026-03-26,content_creator

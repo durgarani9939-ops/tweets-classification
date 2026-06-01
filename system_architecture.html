@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: Arial, sans-serif;
+    background: #16213e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 15px;
+}
+.container { width: 960px; color: #fff; }
+h1 { text-align: center; font-size: 20px; margin-bottom: 15px; letter-spacing: 1px; }
+
+.section {
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 10px;
+    position: relative;
+}
+.section-title {
+    text-align: center; font-size: 11px; font-weight: bold;
+    letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px;
+}
+.box {
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-radius: 6px;
+    padding: 6px 8px;
+    text-align: center;
+    font-size: 10px;
+}
+.box strong { display: block; font-size: 11px; margin-bottom: 2px; }
+.box small { font-size: 9px; opacity: 0.8; }
+
+.green-bg { background: rgba(39,174,96,0.15); }
+.green-t { color: #2ecc71; }
+.green-b { background: rgba(39,174,96,0.25); border-color: rgba(39,174,96,0.5); }
+
+.blue-bg { background: rgba(52,152,219,0.15); }
+.blue-t { color: #3498db; }
+.blue-b { background: rgba(52,152,219,0.25); border-color: rgba(52,152,219,0.5); }
+
+.purple-bg { background: rgba(155,89,182,0.15); }
+.purple-t { color: #bb86fc; }
+.purple-b { background: rgba(155,89,182,0.25); border-color: rgba(155,89,182,0.5); }
+
+.teal-bg { background: rgba(26,188,156,0.15); }
+.teal-t { color: #1abc9c; }
+.teal-b { background: rgba(26,188,156,0.25); border-color: rgba(26,188,156,0.5); }
+
+.orange-bg { background: rgba(243,156,18,0.15); }
+.orange-t { color: #f39c12; }
+.orange-b { background: rgba(243,156,18,0.25); border-color: rgba(243,156,18,0.5); }
+
+.row { display: flex; gap: 8px; justify-content: center; align-items: stretch; }
+.arrow-d { text-align: center; font-size: 16px; color: rgba(255,255,255,0.4); margin: 4px 0; }
+.arrow-r { font-size: 14px; color: rgba(255,255,255,0.4); display: flex; align-items: center; }
+.main-layout { display: flex; gap: 10px; align-items: stretch; }
+.side { width: 170px; display: flex; flex-direction: column; gap: 6px; }
+.center { flex: 1; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Tweet Classification System</h1>
+
+<!-- ROW 1: DATA COLLECTION -->
+<div class="section green-bg">
+    <div class="section-title green-t">Data Collection & Storage</div>
+    <div class="row">
+        <div class="box green-b"><strong>Twitter API</strong><small>(Fetch via Bearer Token)</small></div>
+        <div class="arrow-r">&#10132;</div>
+        <div class="box green-b"><strong>User Input</strong><small>(Manual Tweet Entry)</small></div>
+        <div class="arrow-r">&#10132;</div>
+        <div class="box green-b"><strong>CSV Dataset</strong><small>(Kaggle Tweet Data)</small></div>
+        <div class="arrow-r">&#10132;</div>
+        <div class="box green-b"><strong>SQLite Database</strong><small>(Users, Tweets, Predictions)</small></div>
+    </div>
+</div>
+
+<div class="arrow-d">&#9660;</div>
+
+<!-- ROW 2: LEFT + CENTER + RIGHT -->
+<div class="main-layout">
+
+    <!-- LEFT: Auth -->
+    <div class="section orange-bg side" style="padding:8px;">
+        <div class="section-title orange-t" style="font-size:10px;">User Management</div>
+        <div class="box orange-b"><strong>Register</strong><small>(Username, Email, Password)</small></div>
+        <div class="box orange-b"><strong>Login / Logout</strong><small>(Session Auth)</small></div>
+        <div class="box orange-b"><strong>Profile</strong><small>(Edit Info, View Stats)</small></div>
+    </div>
+
+    <!-- CENTER: Processing -->
+    <div class="center">
+        <div class="section blue-bg" style="height:100%;">
+            <div class="section-title blue-t">Tweet Processing & Classification</div>
+            <div class="row" style="margin-bottom:8px;">
+                <div class="box blue-b"><strong>Input Validation</strong><small>(3-280 chars check)</small></div>
+                <div class="arrow-r">&#10132;</div>
+                <div class="box blue-b"><strong>Preprocessing</strong><small>(Clean & Normalize)</small></div>
+                <div class="arrow-r">&#10132;</div>
+                <div class="box blue-b"><strong>TF-IDF</strong><small>(Text to Vectors)</small></div>
+            </div>
+            <div class="row">
+                <div class="box blue-b"><strong>Spam Detection</strong><small>(Naive Bayes: Spam / Not Spam)</small></div>
+                <div class="arrow-r">&#10132;</div>
+                <div class="box blue-b"><strong>Sentiment Analysis</strong><small>(Positive / Negative / Neutral)</small></div>
+                <div class="arrow-r">&#10132;</div>
+                <div class="box blue-b"><strong>Confidence Score</strong><small>(predict_proba %)</small></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT: Dashboard -->
+    <div class="section teal-bg side" style="padding:8px;">
+        <div class="section-title teal-t" style="font-size:10px;">Dashboard & Output</div>
+        <div class="box teal-b"><strong>Classification Results</strong><small>(Label + Confidence)</small></div>
+        <div class="box teal-b"><strong>History</strong><small>(All Past Tweets)</small></div>
+        <div class="box teal-b"><strong>Charts</strong><small>(Pie + Bar Analytics)</small></div>
+    </div>
+
+</div>
+
+<div class="arrow-d">&#9660;</div>
+
+<!-- ROW 3: Model Saving + Training -->
+<div class="row">
+    <div class="section purple-bg" style="flex:1; padding:8px;">
+        <div class="section-title purple-t">ML Model Pipeline</div>
+        <div class="row">
+            <div class="box purple-b"><strong>spam_model.pkl</strong><small>(TF-IDF + NB Pipeline)</small></div>
+            <div class="arrow-r">&#10132;</div>
+            <div class="box purple-b"><strong>sentiment_model.pkl</strong><small>(TF-IDF + NB Pipeline)</small></div>
+            <div class="arrow-r">&#10132;</div>
+            <div class="box purple-b"><strong>joblib Save/Load</strong><small>(Singleton Pattern)</small></div>
+        </div>
+    </div>
+</div>
+
+</div>
+</body>
+</html>

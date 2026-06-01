@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: white;
+    margin: 40px;
+    display: flex;
+    justify-content: center;
+}
+.diagram {
+    position: relative;
+    width: 300px;
+}
+
+/* Vertical connecting line */
+.line {
+    width: 2px;
+    height: 30px;
+    background: black;
+    margin: 0 auto;
+}
+
+/* Arrow head */
+.arrow-head {
+    width: 0;
+    height: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-top: 10px solid black;
+    margin: 0 auto;
+}
+
+/* Oval for Start/End */
+.oval {
+    width: 120px;
+    margin: 0 auto;
+    border: 2px solid black;
+    border-radius: 50%;
+    padding: 15px 10px;
+    font-size: 14px;
+    font-weight: bold;
+    background: white;
+    text-align: center;
+    box-shadow: 3px 3px 0px #ccc;
+}
+
+/* Rectangle box */
+.box {
+    width: 180px;
+    margin: 0 auto;
+    border: 1.5px solid black;
+    padding: 8px 8px;
+    font-size: 11px;
+    text-align: center;
+    background: white;
+    box-shadow: 2px 2px 0px #ccc;
+}
+
+</style>
+</head>
+<body>
+
+<div class="diagram">
+
+    <!-- Start -->
+    <div class="oval">Start</div>
+    <div class="line"></div>
+    <div class="arrow-head"></div>
+
+    <!-- Step 1 -->
+    <div class="box">User Registration / Login</div>
+    <div class="line"></div>
+    <div class="arrow-head"></div>
+
+    <!-- Step 2 -->
+    <div class="box">Enter Twitter API Key</div>
+    <div class="line"></div>
+    <div class="arrow-head"></div>
+
+    <!-- Step 3 -->
+    <div class="box">User Enters Tweet Text</div>
+    <div class="line"></div>
+    <div class="arrow-head"></div>
+
+    <!-- Step 4 -->
+    <div class="box">Input Validation<br><small>(Min 3, Max 280 chars)</small></div>
+    <div class="line"></div>
+    <div class="arrow-head"></div>
+
+    <!-- Step 4 -->
+    <div class="box">Data Preprocessing</div>
+    <div class="line"></div>
+    <div class="arrow-head"></div>
+
+    <!-- Step 5 -->
+    <div class="box">TF-IDF Vectorization<br><small>(Text to Numerical Features)</small></div>
+    <div class="line"></div>
+    <div class="arrow-head"></div>
+
+    <!-- Step 6 -->
+    <div class="box">Load Trained ML Models<br><small>(.pkl files using joblib)</small></div>
+    <div class="line"></div>
+    <div class="arrow-head"></div>
+
+    <!-- Step 7 -->
+    <div class="box">Spam Detection<br><small>(Multinomial Naive Bayes)</small></div>
+    <div class="line"></div>
+    <div class="arrow-head"></div>
+
+    <!-- Step 8 -->
+    <div class="box">Sentiment Analysis<br><small>(Positive / Negative / Neutral)</small></div>
+    <div class="line"></div>
+    <div class="arrow-head"></div>
+
+    <!-- Step 9 -->
+    <div class="box">Generate Confidence Scores<br><small>(predict_proba)</small></div>
+    <div class="line"></div>
+    <div class="arrow-head"></div>
+
+    <!-- Step 10 -->
+    <div class="box">Save Predictions to Database<br><small>(SQLite via Django ORM)</small></div>
+    <div class="line"></div>
+    <div class="arrow-head"></div>
+
+    <!-- Step 11 -->
+    <div class="box">Display Results to User</div>
+    <div class="line"></div>
+    <div class="arrow-head"></div>
+
+    <!-- Step 12 -->
+    <div class="box">View History & Charts</div>
+    <div class="line"></div>
+    <div class="arrow-head"></div>
+
+    <!-- End -->
+    <div class="oval">End</div>
+
+</div>
+
+</body>
+</html>

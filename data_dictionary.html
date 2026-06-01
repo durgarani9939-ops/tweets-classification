@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { font-family: Times New Roman, serif; font-size: 12pt; margin: 40px; }
+table { border-collapse: collapse; width: 100%; margin-bottom: 30px; }
+th, td { border: 1px solid black; padding: 8px 12px; text-align: left; }
+h2 { font-size: 14pt; margin-top: 30px; }
+p.caption { font-weight: bold; text-align: center; margin-top: 5px; margin-bottom: 30px; font-size: 12pt; }
+</style>
+</head>
+<body>
+
+<h2>Data Dictionary</h2>
+
+<table>
+<tr>
+<th>Field</th>
+<th>Data Type</th>
+<th>Description</th>
+<th>Constraints</th>
+</tr>
+<tr>
+<td>id</td>
+<td>Integer</td>
+<td>Unique user ID</td>
+<td>Auto-incremented, Primary Key</td>
+</tr>
+<tr>
+<td>username</td>
+<td>String</td>
+<td>Unique user identifier</td>
+<td>Must be unique, max 150 chars</td>
+</tr>
+<tr>
+<td>first_name</td>
+<td>String</td>
+<td>First name of user</td>
+<td>Max 50 chars, required</td>
+</tr>
+<tr>
+<td>last_name</td>
+<td>String</td>
+<td>Last name of user</td>
+<td>Max 50 chars, optional</td>
+</tr>
+<tr>
+<td>email</td>
+<td>String</td>
+<td>Email address</td>
+<td>Must match email format (user@domain.com)</td>
+</tr>
+<tr>
+<td>password</td>
+<td>String</td>
+<td>Login password</td>
+<td>Min 8 chars, stored using Django hashing</td>
+</tr>
+</table>
+<p class="caption">Table 4.1: auth_user (Django Built-in User Table)</p>
+
+<table>
+<tr>
+<th>Field</th>
+<th>Data Type</th>
+<th>Description</th>
+<th>Constraints</th>
+</tr>
+<tr>
+<td>id</td>
+<td>Integer</td>
+<td>Unique profile ID</td>
+<td>Auto-incremented, Primary Key</td>
+</tr>
+<tr>
+<td>user_id</td>
+<td>Integer</td>
+<td>Linked user ID</td>
+<td>Foreign Key to auth_user, One-to-One</td>
+</tr>
+<tr>
+<td>bio</td>
+<td>TextField</td>
+<td>User biography</td>
+<td>Max 500 chars, optional</td>
+</tr>
+<tr>
+<td>total_tweets_analyzed</td>
+<td>Integer</td>
+<td>Count of tweets classified</td>
+<td>Must be >= 0, default 0</td>
+</tr>
+<tr>
+<td>created_at</td>
+<td>DateTime</td>
+<td>Account creation timestamp</td>
+<td>Auto-set on creation</td>
+</tr>
+</table>
+<p class="caption">Table 4.2: accounts_userprofile (User Profile Table)</p>
+
+<table>
+<tr>
+<th>Field</th>
+<th>Data Type</th>
+<th>Description</th>
+<th>Constraints</th>
+</tr>
+<tr>
+<td>id</td>
+<td>Integer</td>
+<td>Unique tweet ID</td>
+<td>Auto-incremented, Primary Key</td>
+</tr>
+<tr>
+<td>user_id</td>
+<td>Integer</td>
+<td>User who submitted tweet</td>
+<td>Foreign Key to auth_user, CASCADE delete</td>
+</tr>
+<tr>
+<td>text</td>
+<td>TextField</td>
+<td>Tweet content</td>
+<td>Min 3 chars, max 280 chars, non-empty</td>
+</tr>
+<tr>
+<td>created_at</td>
+<td>DateTime</td>
+<td>Timestamp of submission</td>
+<td>Auto-set on creation</td>
+</tr>
+</table>
+<p class="caption">Table 4.3: tweets_tweet (Tweet Table)</p>
+
+<table>
+<tr>
+<th>Field</th>
+<th>Data Type</th>
+<th>Description</th>
+<th>Constraints</th>
+</tr>
+<tr>
+<td>id</td>
+<td>Integer</td>
+<td>Unique prediction ID</td>
+<td>Auto-incremented, Primary Key</td>
+</tr>
+<tr>
+<td>tweet_id</td>
+<td>Integer</td>
+<td>Associated tweet</td>
+<td>Foreign Key to Tweet, CASCADE delete</td>
+</tr>
+<tr>
+<td>prediction_type</td>
+<td>String</td>
+<td>Type of classification</td>
+<td>Must be "spam" or "sentiment"</td>
+</tr>
+<tr>
+<td>label</td>
+<td>String</td>
+<td>Predicted class label</td>
+<td>spam/not_spam or positive/negative/neutral</td>
+</tr>
+<tr>
+<td>confidence</td>
+<td>Float</td>
+<td>Model confidence score</td>
+<td>Value between 0 and 100</td>
+</tr>
+<tr>
+<td>created_at</td>
+<td>DateTime</td>
+<td>Timestamp of prediction</td>
+<td>Auto-set on creation</td>
+</tr>
+</table>
+<p class="caption">Table 4.4: tweets_prediction (Prediction Table)</p>
+
+<table>
+<tr>
+<th>Field</th>
+<th>Data Type</th>
+<th>Description</th>
+<th>Constraints</th>
+</tr>
+<tr>
+<td>spam_model.pkl</td>
+<td>Binary</td>
+<td>Trained spam detection model</td>
+<td>TF-IDF + Naive Bayes pipeline</td>
+</tr>
+<tr>
+<td>sentiment_model.pkl</td>
+<td>Binary</td>
+<td>Trained sentiment analysis model</td>
+<td>TF-IDF + Naive Bayes pipeline</td>
+</tr>
+</table>
+<p class="caption">Table 4.5: ML Models (Trained Model Files)</p>
+
+</body>
+</html>

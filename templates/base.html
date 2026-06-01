@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TweetAnalyzer{% endblock %} | Tweet Classification System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {% if user.is_authenticated %}
+    <nav class="navbar">
+        <div class="nav-brand">
+            <h2>TweetAnalyzer</h2>
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a>
+            <a href="{% url 'history' %}" class="nav-link">History</a>
+            <a href="{% url 'charts' %}" class="nav-link">Charts</a>
+            <a href="{% url 'fetch_tweets' %}" class="nav-link">Fetch Tweets</a>
+            <a href="{% url 'profile' %}" class="nav-link">Profile</a>
+            <a href="{% url 'about' %}" class="nav-link">About</a>
+            <span class="nav-user">Hello, {{ user.first_name }}</span>
+            <a href="{% url 'logout' %}" class="nav-link btn-logout">Logout</a>
+        </div>
+    </nav>
+    {% endif %}
+
+    <div class="container">
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="footer">
+        <p>Tweet Classification System</p>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Fetch Tweets{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="classify-section">
+        <div class="section-header">
+            <h2>Fetch & Classify Tweets</h2>
+            <p>Search tweets from dataset by keyword or fetch all tweets for classification</p>
+        </div>
+
+        <form method="get" class="fetch-form">
+            <!-- Twitter API Key Input -->
+            <div class="form-group" style="margin-bottom: 15px;">
+                <label for="bearer_token">Twitter API Bearer Token (Optional)</label>
+                <input type="password" name="bearer_token" id="bearer_token" value="{{ bearer_token }}"
+                       placeholder="Paste your Twitter API Bearer Token here..."
+                       class="form-input"
+                       style="font-size: 0.9rem;">
+                <small style="color: #888; font-size: 0.75rem; margin-top: 4px; display: block;">
+                    Enter your Twitter API Bearer Token to fetch real tweets. Leave empty to use CSV dataset.
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label for="query">Search by Keyword / #Hashtag</label>
+                <input type="text" name="query" id="query" value="{{ query }}"
+                       placeholder="e.g. #cricket, #AI, coffee, spam, happy..."
+                       class="form-input">
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <button type="submit" class="btn btn-primary btn-classify">
+                    Search & Classify
+                </button>
+                <a href="?fetch_all=1" class="btn btn-primary btn-classify" style="text-decoration: none; text-align: center; background: #27ae60;">
+                    Fetch All (CSV Dataset)
+                </a>
+            </div>
+            {% if source %}
+            <div style="margin-top: 10px; padding: 8px 12px; border-radius: 8px; font-size: 0.85rem;
+                        background: {% if source == 'Twitter API' %}#eaf7ed{% else %}#eef3fc{% endif %};
+                        color: {% if source == 'Twitter API' %}#27ae60{% else %}#2980b9{% endif %};">
+                Source: <strong>{{ source }}</strong>
+            </div>
+            {% endif %}
+        </form>
+    </div>
+
+    {% if error %}
+    <div class="alert alert-error" style="background: #fdecea; color: #c0392b; padding: 15px; border-radius: 10px; margin-top: 20px;">
+        <strong>Error:</strong> {{ error }}
+    </div>
+    {% endif %}
+
+    {% if fetched_tweets %}
+    <div class="history-section" style="margin-top: 30px;">
+        <div class="section-header">
+            <h2>Results ({{ fetched_tweets|length }} tweets)</h2>
+        </div>
+        <div class="tweet-list">
+            {% for tweet in fetched_tweets %}
+            <div class="tweet-item">
+                <div class="tweet-text">{{ tweet.text }}</div>
+                <div class="tweet-meta">
+                    <span class="badge badge-{{ tweet.spam.label }}">
+                        Spam Detection: {{ tweet.spam.label_display }} ({{ tweet.spam.confidence }}%)
+                    </span>
+                    <span class="badge badge-{{ tweet.sentiment.label }}">
+                        Sentiment: {{ tweet.sentiment.label_display }} ({{ tweet.sentiment.confidence }}%)
+                    </span>
+                    {% if tweet.username %}
+                    <span class="tweet-time">@{{ tweet.username }}</span>
+                    {% endif %}
+                    {% if tweet.created_at %}
+                    <span class="tweet-time">{{ tweet.created_at }}</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% elif query %}
+        {% if not error %}
+        <div class="empty-state" style="margin-top: 20px;">
+            <p>No tweets found matching "{{ query }}". Try a different keyword.</p>
+        </div>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

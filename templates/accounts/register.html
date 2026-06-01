@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | TweetAnalyzer</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="auth-wrapper">
+    <!-- Left Panel -->
+    <div class="auth-left">
+        <div class="auth-left-content">
+            <span class="logo-icon">&#x1F426;</span>
+            <div class="logo">TweetAnalyzer</div>
+            <p class="tagline">Join TweetAnalyzer and start classifying tweets using advanced Machine Learning models.</p>
+            <ul class="auth-features">
+                <li><span class="feature-dot"></span> Spam Detection</li>
+                <li><span class="feature-dot"></span> Sentiment Analysis (Positive / Negative / Neutral)</li>
+                <li><span class="feature-dot"></span> Real-time Tweet Classification</li>
+                <li><span class="feature-dot"></span> Dashboard with Analytics</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Right Panel - Register Form -->
+    <div class="auth-right">
+        <div class="auth-card">
+            <h2>Create Account</h2>
+            <p class="auth-subtitle">Fill in the details to get started</p>
+
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <form method="POST" action="{% url 'register' %}" id="register-form" novalidate>
+                {% csrf_token %}
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="id_first_name">First Name</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="id_first_name" name="first_name" class="form-control"
+                                   placeholder="First name" maxlength="50" required
+                                   value="{{ form.first_name.value|default:'' }}">
+                            <span class="input-status" id="first_name-status"></span>
+                        </div>
+                        {% if form.first_name.errors %}
+                        <span class="field-error" style="display:block">{{ form.first_name.errors.0 }}</span>
+                        {% else %}
+                        <span class="field-error" id="first_name-error"></span>
+                        {% endif %}
+                    </div>
+                    <div class="form-group half">
+                        <label for="id_last_name">Last Name</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="id_last_name" name="last_name" class="form-control"
+                                   placeholder="Last name" maxlength="50" required
+                                   value="{{ form.last_name.value|default:'' }}">
+                            <span class="input-status" id="last_name-status"></span>
+                        </div>
+                        {% if form.last_name.errors %}
+                        <span class="field-error" style="display:block">{{ form.last_name.errors.0 }}</span>
+                        {% else %}
+                        <span class="field-error" id="last_name-error"></span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="id_username">Username</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="id_username" name="username" class="form-control"
+                               placeholder="Choose a username" maxlength="150" required
+                               value="{{ form.username.value|default:'' }}">
+                        <span class="input-status" id="username-status"></span>
+                    </div>
+                    {% if form.username.errors %}
+                    <span class="field-error" style="display:block">{{ form.username.errors.0 }}</span>
+                    {% else %}
+                    <span class="field-error" id="username-error"></span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_email">Email</label>
+                    <div class="input-wrapper">
+                        <input type="email" id="id_email" name="email" class="form-control"
+                               placeholder="Enter your email" required
+                               value="{{ form.email.value|default:'' }}">
+                        <span class="input-status" id="email-status"></span>
+                    </div>
+                    {% if form.email.errors %}
+                    <span class="field-error" style="display:block">{{ form.email.errors.0 }}</span>
+                    {% else %}
+                    <span class="field-error" id="email-error"></span>
+                    {% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_password1">Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="id_password1" name="password1" class="form-control"
+                               placeholder="Create a password" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword('id_password1', this)">Show</button>
+                    </div>
+                    {% if form.password1.errors %}
+                    <span class="field-error" style="display:block">{{ form.password1.errors.0 }}</span>
+                    {% else %}
+                    <span class="field-error" id="password1-error"></span>
+                    {% endif %}
+                    <!-- Password strength bar -->
+                    <div class="pw-strength-bar" id="pw-strength-bar">
+                        <div class="pw-strength-fill" id="pw-strength-fill"></div>
+                    </div>
+                    <div class="pw-strength-text" id="pw-strength-text"></div>
+                    <!-- Password requirements checklist -->
+                    <ul class="pw-checklist" id="pw-checklist">
+                        <li id="pw-len" class="pw-rule">At least 8 characters</li>
+                        <li id="pw-upper" class="pw-rule">One uppercase letter</li>
+                        <li id="pw-num" class="pw-rule">One number</li>
+                        <li id="pw-special" class="pw-rule">One special character</li>
+                    </ul>
+                </div>
+                <div class="form-group">
+                    <label for="id_password2">Confirm Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="id_password2" name="password2" class="form-control"
+                               placeholder="Confirm your password" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword('id_password2', this)">Show</button>
+                    </div>
+                    {% if form.password2.errors %}
+                    <span class="field-error" style="display:block">{{ form.password2.errors.0 }}</span>
+                    {% else %}
+                    <span class="field-error" id="password2-error"></span>
+                    {% endif %}
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" id="register-btn">Create Account</button>
+            </form>
+
+            <div class="divider"><span>OR</span></div>
+
+            <div class="auth-footer">
+                <p>Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Toggle password visibility
+    function togglePassword(inputId, btn) {
+        const input = document.getElementById(inputId);
+        if (input.type === 'password') {
+            input.type = 'text';
+            btn.textContent = 'Hide';
+        } else {
+            input.type = 'password';
+            btn.textContent = 'Show';
+        }
+    }
+
+    // Field state helper
+    function setFieldState(input, errorId, statusId, state, msg) {
+        const errorEl = document.getElementById(errorId);
+        const statusEl = statusId ? document.getElementById(statusId) : null;
+
+        if (!errorEl) return;
+
+        if (state === 'error') {
+            errorEl.textContent = msg;
+            errorEl.style.display = 'block';
+            input.classList.add('input-error');
+            input.classList.remove('input-valid');
+            if (statusEl) { statusEl.textContent = ''; statusEl.className = 'input-status'; }
+        } else if (state === 'valid') {
+            errorEl.textContent = '';
+            errorEl.style.display = 'none';
+            input.classList.remove('input-error');
+            input.classList.add('input-valid');
+            if (statusEl) { statusEl.textContent = '\u2713'; statusEl.className = 'input-status status-valid'; }
+        } else {
+            errorEl.textContent = '';
+            errorEl.style.display = 'none';
+            input.classList.remove('input-error', 'input-valid');
+            if (statusEl) { statusEl.textContent = ''; statusEl.className = 'input-status'; }
+        }
+    }
+
+    // Validation rules
+    const fields = {
+        first_name:  { el: document.getElementById('id_first_name'),  errorId: 'first_name-error',  statusId: 'first_name-status' },
+        last_name:   { el: document.getElementById('id_last_name'),   errorId: 'last_name-error',   statusId: 'last_name-status' },
+        username:    { el: document.getElementById('id_username'),    errorId: 'username-error',    statusId: 'username-status' },
+        email:       { el: document.getElementById('id_email'),       errorId: 'email-error',       statusId: 'email-status' },
+        password1:   { el: document.getElementById('id_password1'),   errorId: 'password1-error',   statusId: null },
+        password2:   { el: document.getElementById('id_password2'),   errorId: 'password2-error',   statusId: null },
+    };
+
+    function validateField(name) {
+        const f = fields[name];
+        if (!f || !f.el) return true;
+        const val = f.el.value.trim();
+
+        switch (name) {
+            case 'first_name':
+                if (!val) { setFieldState(f.el, f.errorId, f.statusId, 'error', 'First name is required.'); return false; }
+                if (val.length < 2) { setFieldState(f.el, f.errorId, f.statusId, 'error', 'At least 2 characters.'); return false; }
+                if (!/^[a-zA-Z\s]+$/.test(val)) { setFieldState(f.el, f.errorId, f.statusId, 'error', 'Only letters allowed.'); return false; }
+                setFieldState(f.el, f.errorId, f.statusId, 'valid');
+                return true;
+
+            case 'last_name':
+                if (!val) { setFieldState(f.el, f.errorId, f.statusId, 'error', 'Last name is required.'); return false; }
+                if (val.length < 2) { setFieldState(f.el, f.errorId, f.statusId, 'error', 'At least 2 characters.'); return false; }
+                if (!/^[a-zA-Z\s]+$/.test(val)) { setFieldState(f.el, f.errorId, f.statusId, 'error', 'Only letters allowed.'); return false; }
+                setFieldState(f.el, f.errorId, f.statusId, 'valid');
+                return true;
+
+            case 'username':
+                if (!val) { setFieldState(f.el, f.errorId, f.statusId, 'error', 'Username is required.'); return false; }
+                if (val.length < 3) { setFieldState(f.el, f.errorId, f.statusId, 'error', 'At least 3 characters.'); return false; }
+                if (!/^[a-zA-Z0-9_]+$/.test(val)) { setFieldState(f.el, f.errorId, f.statusId, 'error', 'Only letters, numbers, and underscores.'); return false; }
+                setFieldState(f.el, f.errorId, f.statusId, 'valid');
+                return true;
+
+            case 'email':
+                if (!val) { setFieldState(f.el, f.errorId, f.statusId, 'error', 'Email is required.'); return false; }
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) { setFieldState(f.el, f.errorId, f.statusId, 'error', 'Enter a valid email address.'); return false; }
+                setFieldState(f.el, f.errorId, f.statusId, 'valid');
+                return true;
+
+            case 'password1':
+                const pw = f.el.value;
+                if (!pw) { setFieldState(f.el, f.errorId, f.statusId, 'error', 'Password is required.'); return false; }
+                if (pw.length < 8) { setFieldState(f.el, f.errorId, f.statusId, 'error', 'At least 8 characters.'); return false; }
+                setFieldState(f.el, f.errorId, f.statusId, 'valid');
+                return true;
+
+            case 'password2':
+                const pw2 = f.el.value;
+                const pw1 = document.getElementById('id_password1').value;
+                if (!pw2) { setFieldState(f.el, f.errorId, f.statusId, 'error', 'Please confirm your password.'); return false; }
+                if (pw2 !== pw1) { setFieldState(f.el, f.errorId, f.statusId, 'error', 'Passwords do not match.'); return false; }
+                setFieldState(f.el, f.errorId, f.statusId, 'valid');
+                return true;
+        }
+        return true;
+    }
+
+    // Live validation on input
+    Object.keys(fields).forEach(name => {
+        if (fields[name].el) {
+            fields[name].el.addEventListener('input', () => validateField(name));
+        }
+    });
+
+    // Password strength bar + checklist
+    const pw1Input = document.getElementById('id_password1');
+    const strengthFill = document.getElementById('pw-strength-fill');
+    const strengthText = document.getElementById('pw-strength-text');
+    const checklist = {
+        len: document.getElementById('pw-len'),
+        upper: document.getElementById('pw-upper'),
+        num: document.getElementById('pw-num'),
+        special: document.getElementById('pw-special'),
+    };
+
+    pw1Input.addEventListener('input', function() {
+        const val = this.value;
+        let score = 0;
+
+        const hasLen = val.length >= 8;
+        const hasUpper = /[A-Z]/.test(val);
+        const hasNum = /[0-9]/.test(val);
+        const hasSpecial = /[^A-Za-z0-9]/.test(val);
+
+        if (hasLen) score++;
+        if (hasUpper) score++;
+        if (hasNum) score++;
+        if (hasSpecial) score++;
+
+        // Update checklist
+        checklist.len.className = hasLen ? 'pw-rule pw-pass' : 'pw-rule pw-fail';
+        checklist.upper.className = hasUpper ? 'pw-rule pw-pass' : 'pw-rule pw-fail';
+        checklist.num.className = hasNum ? 'pw-rule pw-pass' : 'pw-rule pw-fail';
+        checklist.special.className = hasSpecial ? 'pw-rule pw-pass' : 'pw-rule pw-fail';
+
+        // Update strength bar
+        if (val.length === 0) {
+            strengthFill.style.width = '0';
+            strengthFill.className = 'pw-strength-fill';
+            strengthText.textContent = '';
+            // Reset checklist
+            Object.values(checklist).forEach(el => el.className = 'pw-rule');
+        } else if (score <= 1) {
+            strengthFill.style.width = '25%';
+            strengthFill.className = 'pw-strength-fill strength-weak';
+            strengthText.innerHTML = '<span class="pw-weak">Weak</span>';
+        } else if (score === 2) {
+            strengthFill.style.width = '50%';
+            strengthFill.className = 'pw-strength-fill strength-fair';
+            strengthText.innerHTML = '<span class="pw-medium">Fair</span>';
+        } else if (score === 3) {
+            strengthFill.style.width = '75%';
+            strengthFill.className = 'pw-strength-fill strength-good';
+            strengthText.innerHTML = '<span class="pw-good">Good</span>';
+        } else {
+            strengthFill.style.width = '100%';
+            strengthFill.className = 'pw-strength-fill strength-strong';
+            strengthText.innerHTML = '<span class="pw-strong">Strong</span>';
+        }
+
+        // Also re-validate confirm password if it has a value
+        const pw2 = document.getElementById('id_password2');
+        if (pw2.value) validateField('password2');
+    });
+
+    // Form submit
+    document.getElementById('register-form').addEventListener('submit', function(e) {
+        let valid = true;
+        Object.keys(fields).forEach(name => {
+            if (!validateField(name)) valid = false;
+        });
+        if (!valid) {
+            e.preventDefault();
+            const card = document.querySelector('.auth-card');
+            card.classList.add('shake');
+            setTimeout(() => card.classList.remove('shake'), 500);
+        }
+    });
+</script>
+</body>
+</html>

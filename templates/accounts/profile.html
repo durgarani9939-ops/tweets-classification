@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+    <!-- Profile Header -->
+    <div class="profile-header">
+        <div class="profile-avatar">
+            {{ user.first_name|first|upper }}{{ user.last_name|first|upper }}
+        </div>
+        <div class="profile-header-info">
+            <h2>{{ user.first_name }} {{ user.last_name }}</h2>
+            <p class="profile-username">@{{ user.username }}</p>
+            <p class="profile-joined">Member since {{ user.date_joined|date:"F Y" }}</p>
+        </div>
+    </div>
+
+    <!-- Stats Overview -->
+    <div class="profile-stats">
+        <div class="profile-stat-card">
+            <div class="profile-stat-number">{{ total_tweets }}</div>
+            <div class="profile-stat-label">Total Tweets</div>
+        </div>
+        <div class="profile-stat-card stat-spam">
+            <div class="profile-stat-number">{{ spam_count }}</div>
+            <div class="profile-stat-label">Spam Detected</div>
+        </div>
+        <div class="profile-stat-card stat-clean">
+            <div class="profile-stat-number">{{ not_spam_count }}</div>
+            <div class="profile-stat-label">Clean Tweets</div>
+        </div>
+        <div class="profile-stat-card stat-positive">
+            <div class="profile-stat-number">{{ positive_count }}</div>
+            <div class="profile-stat-label">Positive</div>
+        </div>
+        <div class="profile-stat-card stat-negative">
+            <div class="profile-stat-number">{{ negative_count }}</div>
+            <div class="profile-stat-label">Negative</div>
+        </div>
+        <div class="profile-stat-card stat-neutral">
+            <div class="profile-stat-number">{{ neutral_count }}</div>
+            <div class="profile-stat-label">Neutral</div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Form -->
+    <div class="profile-edit-section">
+        <h3>Edit Profile</h3>
+        <form method="POST" id="profile-form" novalidate>
+            {% csrf_token %}
+            <div class="form-row">
+                <div class="form-group half">
+                    <label for="first_name">First Name</label>
+                    <input type="text" id="first_name" name="first_name" class="form-control"
+                           value="{{ user.first_name }}" placeholder="First name" required>
+                    <span class="field-error" id="first_name-error"></span>
+                </div>
+                <div class="form-group half">
+                    <label for="last_name">Last Name</label>
+                    <input type="text" id="last_name" name="last_name" class="form-control"
+                           value="{{ user.last_name }}" placeholder="Last name">
+                    <span class="field-error" id="last_name-error"></span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" class="form-control"
+                       value="{{ user.email }}" placeholder="Enter your email" required>
+                <span class="field-error" id="email-error"></span>
+            </div>
+            <div class="form-group">
+                <label for="bio">Bio</label>
+                <textarea id="bio" name="bio" class="form-control" rows="3"
+                          placeholder="Tell us about yourself...">{{ profile.bio }}</textarea>
+                <div class="char-count"><span id="bio-counter">{{ profile.bio|length }}</span>/500</div>
+            </div>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" class="form-control" value="{{ user.username }}" disabled
+                       style="opacity: 0.6; cursor: not-allowed;">
+                <small style="color: #888; font-size: 0.75rem;">Username cannot be changed.</small>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Bio character counter
+    const bioInput = document.getElementById('bio');
+    const bioCounter = document.getElementById('bio-counter');
+    bioInput.addEventListener('input', function() {
+        const len = this.value.length;
+        bioCounter.textContent = len;
+        if (len > 500) {
+            bioCounter.style.color = '#e74c3c';
+        } else if (len > 450) {
+            bioCounter.style.color = '#f39c12';
+        } else {
+            bioCounter.style.color = '#888';
+        }
+    });
+
+    // Form validation
+    const form = document.getElementById('profile-form');
+    form.addEventListener('submit', function(e) {
+        let valid = true;
+        const firstName = document.getElementById('first_name');
+        const email = document.getElementById('email');
+
+        // First name
+        if (!firstName.value.trim()) {
+            document.getElementById('first_name-error').textContent = 'First name is required.';
+            document.getElementById('first_name-error').style.display = 'block';
+            firstName.classList.add('input-error');
+            valid = false;
+        } else {
+            document.getElementById('first_name-error').style.display = 'none';
+            firstName.classList.remove('input-error');
+        }
+
+        // Email
+        const emailVal = email.value.trim();
+        if (!emailVal) {
+            document.getElementById('email-error').textContent = 'Email is required.';
+            document.getElementById('email-error').style.display = 'block';
+            email.classList.add('input-error');
+            valid = false;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+            document.getElementById('email-error').textContent = 'Enter a valid email address.';
+            document.getElementById('email-error').style.display = 'block';
+            email.classList.add('input-error');
+            valid = false;
+        } else {
+            document.getElementById('email-error').style.display = 'none';
+            email.classList.remove('input-error');
+        }
+
+        if (!valid) e.preventDefault();
+    });
+</script>
+{% endblock %}
